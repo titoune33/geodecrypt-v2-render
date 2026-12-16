@@ -1,0 +1,100 @@
+GeoDecrypt Motion V2 verification
+Generated: 2026-12-16T13:49:35.068Z
+
+SILENT {
+  "programs": [],
+  "stream_groups": [],
+  "streams": [
+    {
+      "index": 0,
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1920,
+      "height": 1080,
+      "r_frame_rate": "30/1",
+      "avg_frame_rate": "30/1",
+      "nb_read_frames": "900",
+      "side_data_list": [
+        {}
+      ]
+    }
+  ],
+  "format": {
+    "duration": "30.000000",
+    "size": "9820118",
+    "bit_rate": "2618698"
+  }
+}
+
+SOUND {
+  "programs": [],
+  "stream_groups": [],
+  "streams": [
+    {
+      "index": 0,
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1920,
+      "height": 1080,
+      "r_frame_rate": "30/1",
+      "avg_frame_rate": "30/1",
+      "nb_read_frames": "900",
+      "side_data_list": [
+        {}
+      ]
+    },
+    {
+      "index": 1,
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "sample_rate": "48000",
+      "channels": 2,
+      "r_frame_rate": "0/0",
+      "avg_frame_rate": "0/0",
+      "nb_read_frames": "1407"
+    }
+  ],
+  "format": {
+    "duration": "30.000000",
+    "size": "10627342",
+    "bit_rate": "2833957"
+  }
+}
+
+Audio decode: OK
+[Parsed_volumedetect_0 @ 0x770448002000] histogram_0db: 22
+[Parsed_volumedetect_0 @ 0x770448002000] histogram_1db: 375
+[Parsed_volumedetect_0 @ 0x770448002000] histogram_2db: 1102
+[Parsed_volumedetect_0 @ 0x770448002000] histogram_3db: 2004
+
+LOGS
+$ sudo apt-get update
+$ sudo apt-get install -y --no-install-recommends ffmpeg fonts-dejavu-core
+$ npm install --prefix /tmp/pw --no-save playwright@1.49.1
+$ /tmp/pw/node_modules/.bin/playwright install --with-deps chromium
+downloaded https://raw.githubusercontent.com/titoune33/geodecrypt-motion/main/motion.html 42585
+downloaded https://raw.githubusercontent.com/titoune33/geodecrypt-motion/main/audio.mjs 11783
+downloaded https://geodecrypt.fr/_next/static/media/bricolage_grotesque_latin-s.p.2ej1fmte5yjhi.woff2 76888
+downloaded https://geodecrypt.fr/_next/static/media/geist_latin-s.20f3xrkj613ah.woff2 29400
+downloaded https://geodecrypt.fr/_next/static/media/jetbrains_mono_latin-s.2rmhnsrc80fag.woff2 40404
+svg patched true
+$ node audio.mjs
+audio {"file":"build/audio.wav","sr":48000,"seconds":30,"peak":0.92,"rmsDb":-15.85,"bytes":5760044}
+$ node /tmp/pw/render.cjs /tmp/geo-render /tmp/geo-render
+frame step done frame 0
+frame 90
+frame 180
+frame 270
+frame 360
+frame 450
+frame 540
+frame 630
+frame 720
+frame 810
+RENDER_OK 900
+$ ffmpeg -y -hide_banner -loglevel error -framerate 30 -i /tmp/geo-render/frames/f_%04d.jpg -frames:v 900 -c:v libx264 -preset slow -crf 17 -pix_fmt yuv420p -profile:v high -level 4.2 -color_range tv -colorspace bt709 -color_primaries bt709 -color_trc bt709 -movflags +faststart -an /home/runner/work/geodecrypt-v2-render/geodecrypt-v2-render/out/geodecrypt_motion_v2_silent.mp4
+$ ffmpeg -y -hide_banner -loglevel error -i /home/runner/work/geodecrypt-v2-render/geodecrypt-v2-render/out/geodecrypt_motion_v2_silent.mp4 -i /tmp/geo-render/build/audio.wav -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -ar 48000 -ac 2 -shortest -movflags +faststart /home/runner/work/geodecrypt-v2-render/geodecrypt-v2-render/out/geodecrypt_motion_v2_sound.mp4
+$ ffprobe -v error -count_frames -show_entries format=duration,size,bit_rate:stream=index,codec_type,codec_name,width,height,r_frame_rate,avg_frame_rate,nb_read_frames,sample_rate,channels -of json /home/runner/work/geodecrypt-v2-render/geodecrypt-v2-render/out/geodecrypt_motion_v2_silent.mp4
+$ ffprobe -v error -count_frames -show_entries format=duration,size,bit_rate:stream=index,codec_type,codec_name,width,height,r_frame_rate,avg_frame_rate,nb_read_frames,sample_rate,channels -of json /home/runner/work/geodecrypt-v2-render/geodecrypt-v2-render/out/geodecrypt_motion_v2_sound.mp4
+$ ffmpeg -v error -i /home/runner/work/geodecrypt-v2-render/geodecrypt-v2-render/out/geodecrypt_motion_v2_sound.mp4 -map 0:a:0 -f null -
+$ ffmpeg -y -hide_banner -loglevel error -i /home/runner/work/geodecrypt-v2-render/geodecrypt-v2-render/out/geodecrypt_motion_v2_silent.mp4 -vf select='eq(n,45)+eq(n,120)+eq(n,165)+eq(n,240)+eq(n,294)+eq(n,375)+eq(n,459)+eq(n,510)+eq(n,570)+eq(n,630)+eq(n,690)+eq(n,750)+eq(n,800)+eq(n,840)+eq(n,870)+eq(n,890)',scale=480:270,tile=4x4 -frames:v 1 -q:v 2 /home/runner/work/geodecrypt-v2-render/geodecrypt-v2-render/out/contact_sheet.jpg
